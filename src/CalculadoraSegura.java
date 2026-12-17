@@ -6,7 +6,17 @@ public class CalculadoraSegura {
     // - En try: si b == 0 lanzar new ArithmeticException("Division por cero"); si no, retornar "Resultado: " + String.format(Locale.US, "%.2f", (double) a / b).
     // - En catch (ArithmeticException e): retornar "Error matematico: " + e.getMessage().
     // - En finally: imprimir "  [Finally] Operacion " + a + " / " + b + " finalizada".
-    public String dividirConRegistro(int a, int b) {
-        return "PENDIENTE_CALCULADORA";
+       public String dividirConRegistro(int a, int b) {
+        try {
+            if (b == 0) {
+                throw new ArithmeticException("Division por cero");
+            }
+            double resultado = (double) a / b;
+            return String.format(Locale.US, "Resultado: %.2f", resultado);
+        } catch (ArithmeticException e) {
+            return "Error matematico: " + e.getMessage();
+        } finally {
+            System.out.println("  [Finally] Operacion " + a + " / " + b + " finalizada.");
+        }
     }
 }
